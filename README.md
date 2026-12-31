@@ -2,13 +2,13 @@
 <h1 align="center">归径 · Guijing</h1>
 <p align="center"><strong>回到正在做的一件事。</strong></p>
 <p align="center">
-  <a href="https://github.com/pyinx/zhuanzhuli/releases"><img alt="Preview" src="https://img.shields.io/github/v/release/pyinx/zhuanzhuli?include_prereleases&label=preview&color=426958"></a>
+  <a href="https://github.com/pyinx/guijing/releases"><img alt="Preview" src="https://img.shields.io/github/v/release/pyinx/guijing?include_prereleases&label=preview&color=426958"></a>
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-455964">
-  <a href="https://github.com/pyinx/zhuanzhuli/actions/workflows/macos.yml"><img alt="macOS CI" src="https://github.com/pyinx/zhuanzhuli/actions/workflows/macos.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/pyinx/guijing/actions/workflows/macos.yml"><img alt="macOS CI" src="https://github.com/pyinx/guijing/actions/workflows/macos.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT (code)" src="https://img.shields.io/badge/code-MIT-597365"></a>
 </p>
 
-**简体中文** · [English](README.en.md)　·　[下载试用版](https://github.com/pyinx/zhuanzhuli/releases)　·　[77 秒演示](https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f)　·　[Issues](https://github.com/pyinx/zhuanzhuli/issues)
+**简体中文** · [English](README.en.md)　·　[下载试用版](https://github.com/pyinx/guijing/releases)　·　[77 秒演示](https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f)　·　[Issues](https://github.com/pyinx/guijing/issues)
 
 写下「写完方案第一版」，留出 30 分钟，只选编辑器和资料库。归径会尝试收起其他应用，把计时放在屏幕角落。你可以听一阵雨，也可以安静地工作。
 
@@ -20,7 +20,7 @@
 
 ## 下载试用版
 
-需要 **macOS 15 或更高版本**。打开 [Releases](https://github.com/pyinx/zhuanzhuli/releases)，选择提供双架构的最新 **Pre-release**。在 Assets 中下载对应的 DMG 和同名 `.dmg.sha256` 文件。安装后无需 Go 或 Python。
+需要 **macOS 15 或更高版本**。打开 [Releases](https://github.com/pyinx/guijing/releases)，选择提供双架构的最新 **Pre-release**。在 Assets 中下载对应的 DMG 和同名 `.dmg.sha256` 文件。安装后无需 Go 或 Python。
 
 | 苹果菜单 → 关于本机 | 文件名结尾 |
 | --- | --- |
@@ -44,7 +44,7 @@ hdiutil verify Guijing-*.dmg
 codesign --verify --deep --strict --verbose=2 /Applications/归径.app
 ```
 
-签名校验失败或仍提示损坏时，请停止使用这份应用。可以[反馈问题](https://github.com/pyinx/zhuanzhuli/issues)，附上系统版本、芯片型号和校验结果，隐藏私人路径和目标。
+签名校验失败或仍提示损坏时，请停止使用这份应用。可以[反馈问题](https://github.com/pyinx/guijing/issues)，附上系统版本、芯片型号和校验结果，隐藏私人路径和目标。
 
 **“无法验证开发者”**　仅在确认来源可信、校验通过且了解风险后，尝试打开一次，再到「系统设置 → 隐私与安全性」选择「仍要打开」。若系统明确提示恶意软件或“将损坏你的电脑”，请勿继续。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 

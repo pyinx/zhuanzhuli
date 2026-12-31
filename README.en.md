@@ -2,13 +2,13 @@
 <h1 align="center">Guijing · 归径</h1>
 <p align="center"><strong>Come back to one task.</strong></p>
 <p align="center">
-  <a href="https://github.com/pyinx/zhuanzhuli/releases"><img alt="Preview" src="https://img.shields.io/github/v/release/pyinx/zhuanzhuli?include_prereleases&label=preview&color=426958"></a>
+  <a href="https://github.com/pyinx/guijing/releases"><img alt="Preview" src="https://img.shields.io/github/v/release/pyinx/guijing?include_prereleases&label=preview&color=426958"></a>
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-455964">
-  <a href="https://github.com/pyinx/zhuanzhuli/actions/workflows/macos.yml"><img alt="macOS CI" src="https://github.com/pyinx/zhuanzhuli/actions/workflows/macos.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/pyinx/guijing/actions/workflows/macos.yml"><img alt="macOS CI" src="https://github.com/pyinx/guijing/actions/workflows/macos.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="MIT (code)" src="https://img.shields.io/badge/code-MIT-597365"></a>
 </p>
 
-[简体中文](README.md) · **English**　·　[Download preview](https://github.com/pyinx/zhuanzhuli/releases)　·　[77-second demo](https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f)　·　[Issues](https://github.com/pyinx/zhuanzhuli/issues)
+[简体中文](README.md) · **English**　·　[Download preview](https://github.com/pyinx/guijing/releases)　·　[77-second demo](https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f)　·　[Issues](https://github.com/pyinx/guijing/issues)
 
 Set a goal, choose the apps you need and start a timer. Guijing can hide other windows while you work, with optional nature sounds and a timer that stays out of the way. The macOS interface is in Simplified Chinese.
 
@@ -20,7 +20,7 @@ Set a goal, choose the apps you need and start a timer. Guijing can hide other w
 
 ## Download the preview
 
-Requires macOS 15 or later. Open [Releases](https://github.com/pyinx/zhuanzhuli/releases) and choose the newest **Pre-release** with both architectures. Under Assets, download the DMG and its matching `.dmg.sha256` file. No Go or Python installation is needed.
+Requires macOS 15 or later. Open [Releases](https://github.com/pyinx/guijing/releases) and choose the newest **Pre-release** with both architectures. Under Assets, download the DMG and its matching `.dmg.sha256` file. No Go or Python installation is needed.
 
 | About This Mac | File suffix |
 | --- | --- |
@@ -44,7 +44,7 @@ After both checks pass, quit the previous version, open the DMG and drag **归�
 codesign --verify --deep --strict --verbose=2 /Applications/归径.app
 ```
 
-If verification fails or the warning persists, do not run that copy. [Report the issue](https://github.com/pyinx/zhuanzhuli/issues) with your macOS version, chip and verification results. Remove private paths and goals.
+If verification fails or the warning persists, do not run that copy. [Report the issue](https://github.com/pyinx/guijing/issues) with your macOS version, chip and verification results. Remove private paths and goals.
 
 **Unidentified developer** — Only if you trust the source and verification passed, try opening the app once, then go to System Settings → Privacy & Security → Open Anyway if offered. If macOS detects malware or warns that the app will damage your Mac, stop. See [Apple’s guidance](https://support.apple.com/en-us/102445).
 
