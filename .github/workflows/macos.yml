@@ -5,17 +5,38 @@ on:
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      preview_tag:
+        description: 'Retry an existing preview tag (vX.Y.Z), blank for build only'
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 25
+    outputs:
+      tag: ${{ steps.target.outputs.tag }}
     steps:
+      - id: target
+        env:
+          PREVIEW: ${{ inputs.preview_tag }}
+        run: |
+          ref="$GITHUB_SHA"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then PREVIEW="$GITHUB_REF_NAME"; fi
+          if [[ -n "$PREVIEW" ]]; then
+            [[ "$PREVIEW" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+            ref="refs/tags/$PREVIEW"
+            if [[ "$GITHUB_EVENT_NAME" == push ]]; then ref="$GITHUB_SHA"; fi
+          fi
+          echo "tag=$PREVIEW" >> "$GITHUB_OUTPUT"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ steps.target.outputs.ref }}
           persist-credentials: false
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -34,8 +55,10 @@ jobs:
           python -m unittest discover -s scripts -p release_test.py
       - name: Build and mount both preview images
         env:
+          PREVIEW: ${{ steps.target.outputs.tag }}
           FOCUS_ALLOW_ADHOC_DMG: '1'
         run: |
+          if [[ -n "$PREVIEW" ]]; then export GITHUB_REF="refs/tags/$PREVIEW"; fi
           python scripts/preview.py
           mv .build/preview "$RUNNER_TEMP/guijing-preview"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -54,13 +77,13 @@ jobs:
           compression-level: 0
 
   release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: needs.build.outputs.tag != '' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
-    concurrency: release-${{ github.ref }}
+    concurrency: release-${{ needs.build.outputs.tag }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -71,9 +94,10 @@ jobs:
         working-directory: dist
         env:
           GH_TOKEN: ${{ github.token }}
+          PREVIEW: ${{ needs.build.outputs.tag }}
           GH_REPO: ${{ github.repository }}
         run: |
-          tag="$GITHUB_REF_NAME"
+          tag="$PREVIEW"
           assets=()
           for arch in arm64 x86_64; do
             dmg="Guijing-${tag#v}-$arch.dmg"
