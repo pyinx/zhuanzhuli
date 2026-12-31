@@ -1,14 +1,60 @@
-# 归径
+<p align="center"><img src="assets/screenshots/icon.png" alt="Guijing" width="86"></p>
+<h1 align="center">归径 · Guijing</h1>
+<p align="center"><strong>回到正在做的一件事。</strong></p>
+<p align="center">
+  <a href="https://github.com/pyinx/zhuanzhuli/releases"><img alt="Preview" src="https://img.shields.io/github/v/release/pyinx/zhuanzhuli?include_prereleases&label=preview&color=426958"></a>
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15%2B-455964">
+  <a href="https://github.com/pyinx/zhuanzhuli/actions/workflows/macos.yml"><img alt="macOS CI" src="https://github.com/pyinx/zhuanzhuli/actions/workflows/macos.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT (code)" src="https://img.shields.io/badge/code-MIT-597365"></a>
+</p>
 
-> 回到正在做的一件事。
+**简体中文** · [English](README.en.md)　·　[下载试用版](https://github.com/pyinx/zhuanzhuli/releases)　·　[77 秒演示](https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f)　·　[Issues](https://github.com/pyinx/zhuanzhuli/issues)
 
-归径是一款 macOS 桌面专注应用。写下这次想推进的目标，选好时长与工作应用，再配上自然场景和声音，为写作、阅读、编程或日常办公留出一段专注时间。
+写下「写完方案第一版」，留出 30 分钟，只选编辑器和资料库。归径会尝试收起其他应用，把计时放在屏幕角落。你可以听一阵雨，也可以安静地工作。
+
+![设定目标、时长和专注应用](assets/screenshots/overview.jpg)
+
+| 六种自然场景 | 暂停与继续 | 投入统计 |
+| --- | --- | --- |
+| [![六种自然场景](assets/screenshots/scenes.jpg)](assets/screenshots/scenes.jpg) | [![暂停与继续](assets/screenshots/timer.jpg)](assets/screenshots/timer.jpg) | [![投入统计](assets/screenshots/stats.jpg)](assets/screenshots/stats.jpg) |
+
+## 下载试用版
+
+需要 **macOS 15 或更高版本**。打开 [Releases](https://github.com/pyinx/zhuanzhuli/releases)，选择提供双架构的最新 **Pre-release**。在 Assets 中下载对应的 DMG 和同名 `.dmg.sha256` 文件。安装后无需 Go 或 Python。
+
+| 苹果菜单 → 关于本机 | 文件名结尾 |
+| --- | --- |
+| Apple M 系列芯片 | `-arm64.dmg` |
+| Intel 处理器 | `-x86_64.dmg` |
+
+把这两个文件放到同一个空文件夹，在该文件夹打开终端执行以下命令。
+
+```sh
+shasum -a 256 -c Guijing-*.dmg.sha256
+hdiutil verify Guijing-*.dmg
+```
+
+确认第一条显示 `OK`，第二条校验成功。退出旧版，打开 DMG，将「归径」拖到「应用程序」。试用版采用 ad hoc 临时签名，未经 Apple Developer ID 签名或公证。更新后可能需要重新授予辅助功能权限。
+
+## 首次打开遇到安全提示
+
+**“归径已损坏，无法打开”**　先停止打开并核对下载来源。若上述校验失败，丢弃本次下载，从本仓库重新获取同版本的两个文件。用校验通过的镜像重新安装，再检查应用签名。
+
+```sh
+codesign --verify --deep --strict --verbose=2 /Applications/归径.app
+```
+
+签名校验失败或仍提示损坏时，请停止使用这份应用。可以[反馈问题](https://github.com/pyinx/zhuanzhuli/issues)，附上系统版本、芯片型号和校验结果，隐藏私人路径和目标。
+
+**“无法验证开发者”**　仅在确认来源可信、校验通过且了解风险后，尝试打开一次，再到「系统设置 → 隐私与安全性」选择「仍要打开」。若系统明确提示恶意软件或“将损坏你的电脑”，请勿继续。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
 
 ## 产品介绍视频
 
 77 秒了解归径的基本功能，观看从设定目标、选择应用与场景，到开始、暂停、继续和结束专注的实际演示。
 
 https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f
+
+[中文字幕](videos/product-intro/guijing-intro.srt) · [素材署名](videos/product-intro/CREDITS.md)
 
 ## 核心功能
 
@@ -71,11 +117,26 @@ https://github.com/user-attachments/assets/a105fe41-9d72-4c4c-9e96-8f7fa7e3142f
 
 应用提供浅色与深色外观。遇到问题时，可自行开启调试日志，按级别查看并导出当前筛选的记录；日志仅保存在本机，可能包含所选应用的标识。
 
-## 系统要求与当前状态
+**通知边界**　系统专注模式联动仍在试验中。系统通知、来电、关键警报和应用自绘提醒仍可能出现。
 
-- **系统**：macOS 15 及以上，支持 Apple 芯片与 Intel Mac。
-- **使用**：安装后的应用无需另行安装 Go 或 Python。
-- **权限**：沉浸全屏需要辅助功能权限，可在专注设置中打开系统权限页面并重新检查；未授权仍可计时。
-- **当前阶段**：开发试用中，尚未完成完整产品验收。
-- **通知边界**：系统专注模式联动属于实验能力，通知效果仍待验证。系统通知和声音仍可能出现；关键警报、部分系统／来电和应用自绘提醒不在覆盖范围内。
+## 从源码构建
 
+在全新检出的项目目录中使用 Xcode Command Line Tools、[go.mod](go.mod) 指定的 Go 和 Python 3.13。试用版直接使用仓库已有的本地媒体，建议预留数 GB 磁盘空间。
+
+```sh
+python3 -m venv .cache/venv
+source .cache/venv/bin/activate
+python -m pip install Pillow==12.2.0
+go mod download && go mod verify
+go vet ./...
+go test -race -count=1 ./...
+FOCUS_ALLOW_ADHOC_DMG=1 python scripts/preview.py
+```
+
+通用应用位于 `.build/归径.app`，双架构镜像和校验文件位于 `.build/preview/`。[自动构建](.github/workflows/macos.yml) 在宿主架构运行测试，按清单核对包内资源，并挂载两份镜像检查架构和签名。维护者推送与 `scripts/build.py` 中 `VERSION` 一致的 `vX.Y.Z` 标签后，会自动发布 **Pre-release**。试用包验证不涵盖实际通知拦截效果，正式验收流程仍独立保留。
+
+## 许可与署名
+
+[MIT 许可](LICENSE) 仅适用于本项目自有源代码。品牌、图像、截图、录音、音乐、视频和第三方资源保留各自权利。截图取自项目的产品演示录屏。
+
+[代码依赖许可](assets/CODE-LICENSES.txt) · [自然录音](assets/media/v5/AUDIO-NOTICES.txt) · [音乐](assets/media/v5/THIRD-PARTY-NOTICES.txt) · [场景影像](assets/media/v5/VIDEO-NOTICES.txt) · [演示视频署名](videos/product-intro/CREDITS.md)

@@ -54,7 +54,7 @@ MyGo 已有窗口、菜单栏、Power、通知和 UI 测试能力；本目录只
 
 完整应用开发已另行获用户授权，入口在根目录 cmd/focus。探针共享日志与异步观察已提升到根模块 pkg/journal、pkg/observe，通过本地模块引用复用；MyGo 仍固定 v0.6.2，禁止替换该框架。
 
-只读通知审计命令为 python3 tech.py notifications：分别读取三个应用自己的设置，不申请权限、不发送通知、不切换 Focus；退出码 3 是受限，不是屏蔽通过。MyGo 错误不能证明用户点击拒绝，见根目录 docs/通知屏蔽可行性.md。
+只读通知审计命令为 python3 tech.py notifications：分别读取三个应用自己的设置，不申请权限、不发送通知、不切换 Focus；退出码 3 是受限，不是屏蔽通过。MyGo 错误不能证明用户点击拒绝。
 
 --restoration-diagnostic 覆盖原本隐藏、重复清理、模拟外部改变和本次加入后的暂停恢复。正式应用的系统效果由根目录 scripts/effects.py 针对两自有夹具验证；不能替代界面点击、第三方应用或全面通知验证。
 

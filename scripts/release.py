@@ -299,7 +299,7 @@ def package_dmg(architecture):
         if delivery.exists():
             validate_dmg_delivery(delivery,image_name,candidate_sha,len(payload['files']),architecture)
             verify_dmg_image(delivery/image_name,APP,payload)
-            print(delivery/image_name);return
+            print(delivery/image_name);return delivery/image_name
         image=publication/image_name
         subprocess.run(['hdiutil','create','-srcfolder',str(stage),'-volname',volname,
                         '-format','UDZO','-ov',str(image)],check=True,stdout=subprocess.DEVNULL)
@@ -325,6 +325,7 @@ def package_dmg(architecture):
         validate_dmg_delivery(publication,image_name,candidate_sha,len(payload['files']),architecture)
         os.replace(publication,delivery)
     print(delivery/image_name)
+    return delivery/image_name
 
 def main():
     with candidate_lock():

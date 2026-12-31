@@ -8,8 +8,8 @@ APP_NAME = "归径"
 BUNDLE_ID = "com.yunsiweilai.zhuanzhuli"
 APP = ROOT / ".build" / f"{APP_NAME}.app"
 ICON_SOURCE = pathlib.Path("assets/artwork/guijing-icon.svg")
-VERSION = "0.4.0"
-BUILD_NUMBER = "23"
+VERSION = "0.4.1"
+BUILD_NUMBER = "24"
 TARGETS = {"arm64": "arm64", "amd64": "x86_64"}
 PACKAGE_PLATFORM = "macOS-universal"
 def digest(path):

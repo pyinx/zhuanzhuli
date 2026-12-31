@@ -14,4 +14,4 @@ python3 experiments/focus-filter/build.py
 
 依据：[Apple Focus Filters](https://developer.apple.com/documentation/appintents/focus/)、[官方示例说明](https://developer.apple.com/documentation/appintents/defining-your-app-s-focus-filter)。该 Swift 宿主能否直接被本机系统识别、能否处理后台回调，均以实际结果为准。
 
-2026-10-23 实测：macOS 15.6 已在系统设置中发现本样例并生成原生布尔参数页，`current` 读取默认 false 成功。真实开／关 `perform` 及后台回调仍未验证，配置已取消、样例已退出。详见 [实机报告](../../docs/系统Focus与过滤条件验证.md)。不要把这项发现验证作为正式应用通知联动通过。
+2026-10-23 实测：macOS 15.6 已在系统设置中发现本样例并生成原生布尔参数页，`current` 读取默认 false 成功。真实开／关 `perform` 及后台回调仍未验证，配置已取消、样例已退出。不要把这项发现验证作为正式应用通知联动通过。

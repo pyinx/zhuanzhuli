@@ -2,6 +2,11 @@
   "version": 2,
   "notices": [
     {
+      "source": "assets/CODE-LICENSES.txt",
+      "path": "media/CODE-LICENSES.txt",
+      "sha256": "bc65db70379d1f057148872764f19154163bd0086c5667c6c6a5918aff53c0b8"
+    },
+    {
       "source": "assets/media/v5/AUDIO-NOTICES.txt",
       "path": "media/v5/AUDIO-NOTICES.txt",
       "sha256": "726e7c5fda3c1bc1d47cc04dfdc6b547adf1abe9d8972bb7223acdf787492372"
